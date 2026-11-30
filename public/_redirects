@@ -1,0 +1,14 @@
+# Old Framer URLs still saved in Google
+/contact     /#contact  301
+/contact/    /#contact  301
+/about       /          301
+/about/      /          301
+/home        /          301
+/portfolio   /work/     301
+/portfolio/  /work/     301
+/case-studies   /work/  301
+/case-studies/  /work/  301
+/pricing     /services/ 301
+/pricing/    /services/ 301
+/faq         /services/#faq 301
+/faq/        /services/#faq 301
