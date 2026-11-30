@@ -87,7 +87,7 @@ def contact(heading):
 
 def frame(file, alt, tag="div"):
     return (f'<{tag} class="frame"><img src="/assets/work/{file}" alt="{e(alt)}" loading="lazy" '
-            f'onerror="this.remove()"><div class="ph">add photo:<br>assets/work/{file}</div></{tag}>')
+            f'onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="ph" aria-hidden="true">add photo:<br>assets/work/{file}</div></{tag}>')
 
 
 def handle(c):
