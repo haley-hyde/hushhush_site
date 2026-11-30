@@ -90,6 +90,13 @@ def frame(file, alt, tag="div"):
             f'onerror="this.remove()"><div class="ph">add photo:<br>assets/work/{file}</div></{tag}>')
 
 
+def handle(c):
+    if not c.get("instagram"):
+        return ""
+    hd = e(c["instagram"].lstrip("@"))
+    return f'<a class="handle" href="https://instagram.com/{hd}" rel="noopener" aria-label="{e(c["name"])} on Instagram">@{hd}</a>'
+
+
 def kind_line(c):
     return c["kind"] + (f" · {c['place']}" if c["place"] else "")
 
@@ -104,6 +111,7 @@ for i, c in enumerate(clients, 1):
           </a>
           <div class="client-meta"><span class="num">{i:02d}</span><h2><a href="/work/{c['slug']}/">{e(c['name'])}</a></h2></div>
           <span class="comment">{e(kind_line(c))}</span>
+          {handle(c)}
           <p class="what">{e(c['what'])}</p>
           <ul class="indent">{lis}</ul>
           <a class="btn more-btn" href="/work/{c['slug']}/">view_project()</a>
@@ -148,10 +156,7 @@ for i, c in enumerate(clients):
     </div>
   </section>
 """
-    ig = ""
-    if c.get("instagram"):
-        handle = c["instagram"].lstrip("@")
-        ig = f'\n        <a class="btn" href="https://instagram.com/{e(handle)}" rel="noopener">see_their_feed()</a>'
+    ig = ""  # the instagram handle is shown under the client name instead
     page = head(f"{c['name']} | hush hush_", f"{c['name']}: {c['what']}") + f"""
 <main id="main">
   <div class="page-hero">
@@ -159,6 +164,7 @@ for i, c in enumerate(clients):
       <a class="comment back" href="/work/">all clients</a>
       <h1><span class="gt" aria-hidden="true">&gt;&gt;&gt;</span>{e(c['name'])}<span class="cursor" aria-hidden="true">_</span></h1>
       <span class="comment">{e(kind_line(c))}</span>
+      {handle(c)}
       <p class="lede">{e(c['what'])}</p>
     </div>
   </div>

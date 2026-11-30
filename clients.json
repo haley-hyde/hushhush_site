@@ -1,32 +1,98 @@
 [
-  {"slug": "24-carrot-bistro", "name": "24 carrot bistro", "kind": "restaurant", "place": "erie",
-   "what": "Social content and menus written in the restaurant's own voice.",
-   "story": "24 Carrot is a neighborhood bistro with a menu that changes with the seasons and a bar team that keeps inventing. We keep their social feed and their printed menus in step, so what guests see online matches what lands on the table.",
-   "items": ["instagram and facebook content", "menu design: food, wine, cocktails, brunch", "updates from the bar and kitchen turned into posts"],
-   "instagram": "", "quote": "", "quote_by": ""},
-  {"slug": "magic-fairy-candles", "name": "magic fairy candles", "kind": "candles and gifts", "place": "retail and wholesale",
-   "what": "Email, product photos and a monthly marketing recap.",
-   "story": "Magic Fairy Candles sells to shoppers and to stores, which means two websites and two audiences. We handle the email that brings people back, edit the product photos for both shops, and send a one-page recap each month so the owners can see what worked.",
-   "items": ["mailchimp email and abandoned cart flow", "product photo editing for both shops", "one-page monthly marketing recap"],
-   "instagram": "", "quote": "", "quote_by": ""},
-  {"slug": "martinis-bistro", "name": "martinis bistro", "kind": "restaurant", "place": "longmont",
-   "what": "Marketing and digital operations across the restaurant's properties.",
-   "story": "Martinis Bistro is a Longmont staple. We look after the marketing and the digital side of the business, so menus, listings and social stay current without the team having to think about it.",
-   "items": ["social media", "digital operations and listings", "menu updates"],
-   "instagram": "", "quote": "", "quote_by": ""},
-  {"slug": "pelos-deli", "name": "pelos deli", "kind": "deli", "place": "longmont",
-   "what": "Marketing and content for a neighborhood favorite.",
-   "story": "Pelos Deli runs on regulars. We help them stay visible to the neighborhood with content that feels like the shop itself.",
-   "items": ["social content", "event and special promotion", "marketing support"],
-   "instagram": "", "quote": "", "quote_by": ""},
-  {"slug": "the-acne-lab", "name": "the acne lab", "kind": "skin clinic", "place": "",
-   "what": "Social media built around real results and education.",
-   "story": "The Acne Lab helps people get clear skin with a plan, not a miracle product. Our job is to make their social presence as clear and trustworthy as their approach.",
-   "items": ["social media management", "content planning", "education-first posts"],
-   "instagram": "", "quote": "", "quote_by": ""},
-  {"slug": "sidedish-longmont", "name": "sidedish longmont", "kind": "local food podcast", "place": "longmont",
-   "what": "Short clips that take each episode to Instagram and Facebook.",
-   "story": "SideDish is a podcast about the people behind Longmont's food scene. We cut each episode into short clips and schedule them, so the conversations reach people who would never sit through a full hour.",
-   "items": ["podcast clip editing", "scheduling and posting", "instagram and facebook"],
-   "instagram": "", "quote": "", "quote_by": ""}
+  {
+    "slug": "24-carrot-bistro",
+    "name": "24 carrot bistro",
+    "kind": "restaurant",
+    "place": "erie",
+    "what": "Social content and menus written in the restaurant's own voice.",
+    "story": "24 Carrot is a neighborhood bistro with a menu that changes with the seasons and a bar team that keeps inventing. We keep their social feed and their printed menus in step, so what guests see online matches what lands on the table.",
+    "items": [
+      "instagram and facebook content",
+      "menu design: food, wine, cocktails, brunch",
+      "updates from the bar and kitchen turned into posts"
+    ],
+    "instagram": "24carrotbistro",
+    "quote": "",
+    "quote_by": ""
+  },
+  {
+    "slug": "magic-fairy-candles",
+    "name": "magic fairy candles",
+    "kind": "candles and gifts",
+    "place": "retail and wholesale",
+    "what": "Email, product photos and a monthly marketing recap.",
+    "story": "Magic Fairy Candles sells to shoppers and to stores, which means two websites and two audiences. We handle the email that brings people back, edit the product photos for both shops, and send a one-page recap each month so the owners can see what worked.",
+    "items": [
+      "mailchimp email and abandoned cart flow",
+      "product photo editing for both shops",
+      "one-page monthly marketing recap"
+    ],
+    "instagram": "magicfairycandles",
+    "quote": "",
+    "quote_by": ""
+  },
+  {
+    "slug": "martinis-bistro",
+    "name": "martinis bistro",
+    "kind": "restaurant",
+    "place": "longmont",
+    "what": "Marketing and digital operations across the restaurant's properties.",
+    "story": "Martinis Bistro is a Longmont staple. We look after the marketing and the digital side of the business, so menus, listings and social stay current without the team having to think about it.",
+    "items": [
+      "social media",
+      "digital operations and listings",
+      "menu updates"
+    ],
+    "instagram": "martinisbistro",
+    "quote": "",
+    "quote_by": ""
+  },
+  {
+    "slug": "pelos-deli",
+    "name": "pelos deli",
+    "kind": "deli",
+    "place": "longmont",
+    "what": "Marketing and content for a neighborhood favorite.",
+    "story": "Pelos Deli runs on regulars. We help them stay visible to the neighborhood with content that feels like the shop itself.",
+    "items": [
+      "social content",
+      "event and special promotion",
+      "marketing support"
+    ],
+    "instagram": "pelosdeli",
+    "quote": "",
+    "quote_by": ""
+  },
+  {
+    "slug": "the-acne-lab",
+    "name": "the acne lab",
+    "kind": "skin clinic",
+    "place": "",
+    "what": "Social media built around real results and education.",
+    "story": "The Acne Lab helps people get clear skin with a plan, not a miracle product. Our job is to make their social presence as clear and trustworthy as their approach.",
+    "items": [
+      "social media management",
+      "content planning",
+      "education-first posts"
+    ],
+    "instagram": "theacnelab",
+    "quote": "",
+    "quote_by": ""
+  },
+  {
+    "slug": "sidedish-longmont",
+    "name": "sidedish longmont",
+    "kind": "local food podcast",
+    "place": "longmont",
+    "what": "Short clips that take each episode to Instagram and Facebook.",
+    "story": "SideDish is a podcast about the people behind Longmont's food scene. We cut each episode into short clips and schedule them, so the conversations reach people who would never sit through a full hour.",
+    "items": [
+      "podcast clip editing",
+      "scheduling and posting",
+      "instagram and facebook"
+    ],
+    "instagram": "sidedish_longmont",
+    "quote": "",
+    "quote_by": ""
+  }
 ]
