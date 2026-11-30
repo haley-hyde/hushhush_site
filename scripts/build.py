@@ -6,8 +6,10 @@ Writes:
   public/work/index.html          the clients page
   public/work/<slug>/index.html   one landing page per client
   the featured block on public/index.html (first 3 clients)
+  the SEO tags and nav on public/index.html and public/services/index.html
+  public/sitemap.xml
 
-Photos (optional, any missing photo shows a labeled placeholder):
+Photos (a missing photo shows a "photo coming soon" box):
   public/assets/work/<slug>.jpg        main photo (cards and page hero)
   public/assets/work/<slug>-1.jpg ..3  gallery on the client page
 """
@@ -22,14 +24,52 @@ clients = json.loads((ROOT / "clients.json").read_text())
 e = html.escape
 
 
-def head(title, desc):
+SITE = "https://hushhush.ltd"
+OG_DEFAULT = SITE + "/assets/og.png"
+
+
+def seo(title, desc, path, image=OG_DEFAULT, kind="website"):
+    url = SITE + path
+    return f"""<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="Hush Hush Ltd.">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{image}">"""
+
+
+def nav(current):
+    def a(href, label, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<a href="{href}"{cur}>{label}</a>'
+    return f"""<header class="nav" id="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Hush Hush home">&gt;&gt;&gt; hush hush_</a>
+    <button class="btn menu-btn" aria-expanded="false" aria-controls="nav-links">menu()</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      {a("/work/", "work()", "work")}
+      {a("/services/", "services()", "services")}
+      {a("/services/#faq", "faq()", "faq")}
+      {a("#contact", "say_hi()", "contact")}
+    </nav>
+  </div>
+</header>"""
+
+
+def head(title, desc, path, image=OG_DEFAULT, current="work"):
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
+{seo(title, desc, path, image)}
 <link rel="icon" type="image/png" href="/assets/h-mark-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,25 +79,14 @@ def head(title, desc):
 <body>
 <a class="skip" href="#main">skip_to_content()</a>
 
-<header class="nav" id="top">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="Hush Hush home">&gt;&gt;&gt; hush hush_</a>
-    <button class="btn menu-btn" aria-expanded="false" aria-controls="nav-links">menu()</button>
-    <nav class="nav-links" id="nav-links" aria-label="Main">
-      <a href="/work/" aria-current="page">work()</a>
-      <a href="/#services">services()</a>
-      <a href="/#faq">faq()</a>
-      <a href="/#contact">say_hi()</a>
-    </nav>
-  </div>
-</header>
+{nav(current)}
 """
 
 
 FOOT = """
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 hush hush ltd. &middot; longmont, colorado</span>
+    <span>&copy; 2026 hush hush ltd. &middot; social media management &middot; longmont, colorado</span>
     <span><a href="mailto:haley@hushhush.ltd">haley@hushhush.ltd</a> &middot; <a href="#top">back_to_top()</a></span>
   </div>
 </footer>
@@ -77,7 +106,7 @@ def contact(heading):
       <p class="lede">Tell me what you're currently doing, what's getting neglected, and what you'd like off your plate.</p>
       <div class="row">
         <a class="btn btn-primary" href="mailto:haley@hushhush.ltd?subject=Hush%20Hush%3A%20let%27s%20talk">email_haley()</a>
-        <a class="btn" href="/#services">see_the_tiers()</a>
+        <a class="btn" href="/services/">see_the_tiers()</a>
       </div>
     </div>
   </section>
@@ -86,8 +115,9 @@ def contact(heading):
 
 
 def frame(file, alt, tag="div"):
-    return (f'<{tag} class="frame"><img src="/assets/work/{file}" alt="{e(alt)}" loading="lazy" '
-            f'onload="this.nextElementSibling.remove()" onerror="this.remove()"><div class="ph" aria-hidden="true">add photo:<br>assets/work/{file}</div></{tag}>')
+    if (PUB / "assets" / "work" / file).exists():
+        return f'<{tag} class="frame"><img src="/assets/work/{file}" alt="{e(alt)}" loading="lazy"></{tag}>'
+    return f'<{tag} class="frame"><div class="ph" aria-hidden="true">photo coming soon</div></{tag}>'
 
 
 def handle(c):
@@ -117,7 +147,7 @@ for i, c in enumerate(clients, 1):
           <a class="btn more-btn" href="/work/{c['slug']}/">view_project()</a>
         </article>""")
 
-work = head("work | hush hush_", "Local businesses Hush Hush runs social media, content and email for.") + f"""
+work = head("Client Work | Hush Hush, Social Media in Longmont, CO", "Local Longmont and Front Range businesses Hush Hush runs social media, content and email for: restaurants, shops, a skin clinic and a local podcast.", "/work/") + f"""
 <main id="main">
   <div class="page-hero">
     <div class="wrap">
@@ -157,7 +187,8 @@ for i, c in enumerate(clients):
   </section>
 """
     ig = ""  # the instagram handle is shown under the client name instead
-    page = head(f"{c['name']} | hush hush_", f"{c['name']}: {c['what']}") + f"""
+    title = f"{c.get('display', c['name'].title())} | Client Work by Hush Hush, Longmont CO"
+    page = head(title, f"{c.get('display', c['name'].title())}: {c['what']} Social media and content by Hush Hush in Longmont, Colorado.", f"/work/{c['slug']}/", f"{SITE}/assets/work/{c['slug']}.jpg") + f"""
 <main id="main">
   <div class="page-hero">
     <div class="wrap">
@@ -214,4 +245,31 @@ home = home_p.read_text()
 home = re.sub(r"(<!-- featured:start -->\n).*?(\n\s*<!-- featured:end -->)",
               lambda m: m.group(1) + feat + m.group(2), home, flags=re.S)
 home_p.write_text(home)
-print(f"built {len(clients)} client pages")
+
+# shared SEO block + nav on hand-written pages
+PAGES = {
+    "index.html": ("Hush Hush | Social Media Management in Longmont, CO",
+                   "Hush Hush Ltd. is a small studio in Longmont, Colorado running social media for local businesses: scheduling, content, captions and community, priced in three clear tiers.",
+                   "/", "home"),
+    "services/index.html": ("Social Media Management Services & Pricing | Longmont, CO | Hush Hush",
+                            "Social media management in Longmont, Colorado in three tiers: Coordination from $425/mo, Shaping $900/mo, Partnership from $1,500/mo. What's included, what you provide, and FAQ.",
+                            "/services/", "services"),
+}
+for rel, (t, d, path, cur) in PAGES.items():
+    f = PUB / rel
+    if not f.exists():
+        continue
+    s = f.read_text()
+    s = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: "<!-- seo:start -->\n" + seo(t, d, path) + "\n<!-- seo:end -->", s, flags=re.S)
+    s = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: "<!-- nav:start -->\n" + nav(cur) + "\n<!-- nav:end -->", s, flags=re.S)
+    f.write_text(s)
+
+# sitemap
+urls = ["/", "/services/", "/work/"] + [f"/work/{c['slug']}/" for c in clients]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    pr = "1.0" if u == "/" else "0.8" if u in ("/services/", "/work/") else "0.6"
+    sm.append(f"  <url><loc>{SITE}{u}</loc><priority>{pr}</priority></url>")
+sm.append("</urlset>")
+(PUB / "sitemap.xml").write_text("\n".join(sm) + "\n")
+print(f"built {len(clients)} client pages, sitemap with {len(urls)} urls")

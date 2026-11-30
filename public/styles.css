@@ -185,3 +185,14 @@ section.first { border-top: 0; padding-top: 0; }
 .handle:hover { background: var(--block); color: var(--on-block); text-decoration: none; }
 .page-hero .handle { margin: 0 0 var(--space-3); font-size: 20px; line-height: 28px; }
 .client .handle { display: block; width: fit-content; }
+
+/* services page */
+.card .comment { margin-top: var(--space-1); }
+.fine { font-size: 13px; line-height: 20px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--ink); }
+.compare { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; min-width: 640px; }
+.compare th, .compare td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--ink); vertical-align: top; }
+.compare thead th { background: var(--block); color: var(--on-block); font-weight: 400; }
+.compare tbody th { font-weight: 700; }
+.compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
+.page-hero .lede + .row { margin-top: var(--space-4); }
