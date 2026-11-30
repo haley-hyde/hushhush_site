@@ -163,17 +163,12 @@ for i, c in enumerate(clients):
     </div>
   </div>
 
-  <div class="wrap">
-    <figure class="photo hero-photo">{frame(c['slug'] + '.jpg', c['name'] + ' work')}</figure>
-  </div>
-
-  <section aria-labelledby="about-h">
+  <section aria-labelledby="about-h" class="first">
     <div class="wrap split">
+      <figure class="photo hero-photo">{frame(c['slug'] + '.jpg', c['name'] + ' work')}</figure>
       <div>
         <div class="head"><span class="num">01</span><h2 id="about-h">the project</h2></div>
         <p class="intro">{e(c['story'])}</p>
-      </div>
-      <div>
         <div class="head"><span class="num">02</span><h2>what we do</h2></div>
         <ul class="indent big">{lis}</ul>
         <div class="row more">{ig}
